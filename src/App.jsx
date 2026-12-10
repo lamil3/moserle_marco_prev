@@ -245,10 +245,10 @@ export default function App() {
     setAuthError("");
     setSubmittingAuth(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { error } = await supabase.auth.signInWithPassword(
       email: email.trim(),
       password,
-    });
+    );
 
     setSubmittingAuth(false);
     if (error) {
