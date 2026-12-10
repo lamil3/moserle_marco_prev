@@ -241,7 +241,7 @@ export default function App() {
       setAuthError("Client Supabase non configurato.");
       return;
     }
-  }
+  
 
     setAuthError("");
     setSubmittingAuth(true);
@@ -250,6 +250,7 @@ export default function App() {
       email: email.trim(),
       password,
     });
+  }
 
     setSubmittingAuth(false);
     if (error) {
