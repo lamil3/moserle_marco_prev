@@ -246,8 +246,8 @@ export default function App() {
     setSubmittingAuth(true);
 
     const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim();
-      password: password.trim();
+      email: email.trim(),
+      password,
     });
 
     setSubmittingAuth(false);
