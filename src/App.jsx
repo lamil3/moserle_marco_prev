@@ -241,22 +241,21 @@ export default function App() {
       setAuthError("Client Supabase non configurato.");
       return;
     }
-  
 
     setAuthError("");
     setSubmittingAuth(true);
 
     const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
+      email: email.trim();
+      password: password.trim();
     });
-  
 
     setSubmittingAuth(false);
     if (error) {
       setAuthError("Credenziali non valide o utente non abilitato su Supabase.");
     }
   }
+
 
   async function esci() {
     if (!supabase) return;
@@ -265,7 +264,7 @@ export default function App() {
   }
 
   // --- GESTIONE SEZIONI ---
-  function aggiungiSezione(e) {
+  function aggiungiSezione(e) {s
     e.preventDefault();
     const titolo = nuovaSezioneTitolo.trim();
     if (!titolo) return;
@@ -610,8 +609,7 @@ export default function App() {
         </form>
       </div>
     );
-  }
-
+  } else {
   return (
     <div
       ref={foglioRef}
@@ -1125,6 +1123,7 @@ export default function App() {
           </div>
         );
       })}
+
 
       <div className={`note-area ${!note.trim() ? "campo-vuoto-stampa" : ""}`}>
   <label
