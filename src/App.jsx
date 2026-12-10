@@ -3,13 +3,6 @@ import html2pdf from "html2pdf.js";
 import { supabase } from "./supabaseClient";
 
 const STORAGE_KEY = "mmprev_catalogo_v1";
-  // --- STATO AUTENTICAZIONE SUPABASE ---
-  const [session, setSession] = useState(null);
-  const [loadingAuth, setLoadingAuth] = useState(true);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [authError, setAuthError] = useState("");
-  const [submittingAuth, setSubmittingAuth] = useState(false);
 
 const CATALOGO_INIZIALE = [
   {
@@ -139,6 +132,14 @@ function creaId(prefisso = "id") {
 export default function App() {
   const foglioRef = useRef(null);
 
+  // --- STATO AUTENTICAZIONE SUPABASE ---
+  const [session, setSession] = useState(null);
+  const [loadingAuth, setLoadingAuth] = useState(true);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [submittingAuth, setSubmittingAuth] = useState(false);
+
   // --- STATO PREVENTIVO ---
   const [cliente, setCliente] = useState("");
   const [tipoEvento, setTipoEvento] = useState("Matrimonio");
@@ -240,8 +241,6 @@ export default function App() {
       setAuthError("Client Supabase non configurato.");
       return;
     }
-    if (error) {
-  setAuthError(error.message);
 }
 
     setAuthError("");
