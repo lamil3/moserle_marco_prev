@@ -1,0 +1,340 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eef2f6;
+  color: #1e293b;
+  margin: 0;
+  padding: 15px;
+}
+
+.foglio {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.intestazione {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.logo-area img {
+  max-width: 180px;
+  max-height: 80px;
+  display: block;
+}
+
+.dati-azienda {
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dati-azienda h2 {
+  margin: 0 0 5px 0;
+  font-size: 19px;
+  color: #0f172a;
+}
+
+.griglia-dati {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .griglia-dati {
+    grid-template-columns: 1fr;
+  }
+  .dati-azienda {
+    text-align: left;
+  }
+}
+
+.griglia-dati label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #334155;
+}
+
+.griglia-dati input,
+.griglia-dati select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.barra-pulsanti {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.btn-pdf {
+  flex: 2;
+  min-width: 200px;
+  padding: 15px;
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-pdf:hover {
+  background-color: #15803d;
+}
+
+.btn-print {
+  flex: 1;
+  min-width: 150px;
+  padding: 15px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-print:hover {
+  background-color: #1d4ed8;
+}
+
+.sezione {
+  margin-bottom: 22px;
+}
+
+.titolo-sezione {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 9px 14px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.riga-servizio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 10px;
+}
+
+.col-sinistra {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.col-sinistra input[type="checkbox"] {
+  margin-top: 3px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.nome-servizio {
+  font-weight: bold;
+  display: block;
+  font-size: 15px;
+}
+
+.desc-servizio {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.col-destra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.input-qta {
+  width: 55px;
+  padding: 5px;
+  text-align: center;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+}
+
+.subtotale {
+  font-weight: bold;
+  min-width: 80px;
+  text-align: right;
+}
+
+.note-area {
+  margin-top: 20px;
+}
+
+.note-area textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.totali-box {
+  margin-top: 25px;
+  border-top: 2px solid #0f172a;
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.riga-totale {
+  display: flex;
+  justify-content: space-between;
+  width: 280px;
+  padding: 5px 0;
+  font-size: 15px;
+}
+
+.totale-generale {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1d4ed8;
+  border-top: 1px solid #cbd5e1;
+  margin-top: 6px;
+  padding-top: 8px;
+}
+
+.piede {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.modalita-esportazione .barra-pulsanti,
+.modalita-esportazione .controllo-iva,
+.modalita-esportazione .col-sinistra input[type="checkbox"],
+.modalita-esportazione .riga-servizio.non-attivo,
+.modalita-esportazione .sezione.senza-voci {
+  display: none !important;
+}
+
+.modalita-esportazione .griglia-dati {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.modalita-esportazione .griglia-dati input,
+.modalita-esportazione .griglia-dati select,
+.modalita-esportazione .input-qta,
+.modalita-esportazione .note-area textarea {
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-weight: bold;
+  color: #000000;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+  .foglio {
+    box-shadow: none;
+    padding: 0;
+    max-width: 100%;
+  }
+  .barra-pulsanti,
+  .controllo-iva,
+  .col-sinistra input[type="checkbox"],
+  .riga-servizio.non-attivo,
+  .sezione.senza-voci {
+    display: none !important;
+  }
+  .griglia-dati {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+  }
+  .griglia-dati input,
+  .griglia-dati select,
+  .input-qta,
+  .note-area textarea {
+    border: none;
+    padding: 0;
+    background: transparent;
+    font-weight: bold;
+    color: #000000;
+  }
+  .titolo-sezione {
+    background: #e2e8f0 !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.modalita-esportazione .no-print {
+  display: none !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+.modalita-esportazione input::placeholder,
+.modalita-esportazione textarea::placeholder {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+
+.modalita-esportazione .campo-vuoto-stampa {
+  display: none !important;
+}
+
+@media print {
+  input::placeholder,
+  textarea::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+  }
+
+  .campo-vuoto-stampa {
+    display: none !important;
+  }
+}
