@@ -245,17 +245,16 @@ export default function App() {
     setAuthError("");
     setSubmittingAuth(true);
 
-    const { error } = async await supabase.auth.signInWithPassword(
+    const { error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
-    );
+    });
 
     setSubmittingAuth(false);
     if (error) {
       setAuthError("Credenziali non valide o utente non abilitato su Supabase.");
     }
   }
-
 
   async function esci() {
     if (!supabase) return;
@@ -514,7 +513,7 @@ export default function App() {
       <div className="foglio" style={{ textAlign: "center", padding: 40 }}>
         Verifica accesso in corso...
       </div>
-    )};
+    );
   }
 
   if (!session?.user) {
@@ -608,8 +607,9 @@ export default function App() {
           </button>
         </form>
       </div>
-    )};
- 
+    );
+  }
+
   return (
     <div
       ref={foglioRef}
@@ -1124,28 +1124,27 @@ export default function App() {
         );
       })}
 
-
       <div className={`note-area ${!note.trim() ? "campo-vuoto-stampa" : ""}`}>
-  <label
-    htmlFor="note"
-    style={{
-      display: "block",
-      fontSize: 13,
-      fontWeight: "bold",
-      marginBottom: 5,
-      color: "#334155",
-    }}
-  >
-    Note aggiuntive e condizioni particolari
-  </label>
-  <textarea
-    id="note"
-    rows="3"
-    placeholder="Orari indicativi, richieste musicali o accordi specifici..."
-    value={note}
-    onChange={(e) => setNote(e.target.value)}
-  />
-</div>
+        <label
+          htmlFor="note"
+          style={{
+            display: "block",
+            fontSize: 13,
+            fontWeight: "bold",
+            marginBottom: 5,
+            color: "#334155",
+          }}
+        >
+          Note aggiuntive e condizioni particolari
+        </label>
+        <textarea
+          id="note"
+          rows="3"
+          placeholder="Orari indicativi, richieste musicali o accordi specifici..."
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </div>
 
       <div className="totali-box">
         <div className="controllo-iva" style={{ marginBottom: 8 }}>
@@ -1190,5 +1189,4 @@ export default function App() {
       </div>
     </div>
   );
-  
 }
