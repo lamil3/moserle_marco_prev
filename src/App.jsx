@@ -264,7 +264,7 @@ export default function App() {
   }
 
   // --- GESTIONE SEZIONI ---
-  function aggiungiSezione(e) {s
+  function aggiungiSezione(e) {
     e.preventDefault();
     const titolo = nuovaSezioneTitolo.trim();
     if (!titolo) return;
