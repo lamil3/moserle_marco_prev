@@ -250,7 +250,7 @@ export default function App() {
       email: email.trim(),
       password,
     });
-  }
+  
 
     setSubmittingAuth(false);
     if (error) {
