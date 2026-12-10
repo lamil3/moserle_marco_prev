@@ -514,7 +514,7 @@ export default function App() {
       <div className="foglio" style={{ textAlign: "center", padding: 40 }}>
         Verifica accesso in corso...
       </div>
-    );
+    )};
   }
 
   if (!session?.user) {
@@ -608,8 +608,8 @@ export default function App() {
           </button>
         </form>
       </div>
-    );
-  } else {
+    )};
+ 
   return (
     <div
       ref={foglioRef}
